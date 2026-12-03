@@ -18,6 +18,11 @@ function useApi(ruta) {
                 });
 
                 if (respuesta.status === 401 || respuesta.status === 403) {
+                    const cuerpo = await respuesta.json();
+                    if (respuesta.status === 403 && /rol/.test(cuerpo.error)) {
+                      setError("No tienes permiso para ver esto.");
+                      return;
+                    }
                     logout();
                     navegar("/login", {
                         state: {

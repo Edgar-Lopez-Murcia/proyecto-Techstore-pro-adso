@@ -8,9 +8,9 @@ function useEnviar() {
     const navegar = useNavigate();
     const ubicacion = useLocation();
 
-    async function enviar(ruta, cuerpo) {
+    async function enviar(ruta, cuerpo, metodo = "PUT") {
         const respuesta = await fetch("http://localhost:3000" + ruta, {
-        method: "PUT",
+        method: metodo,
         headers: {
             "Content-Type": "application/json",
             Authorization: "Bearer " + localStorage.getItem("token"),
@@ -18,7 +18,7 @@ function useEnviar() {
         body: JSON.stringify(cuerpo),
         });
 
-        if (respuesta.status === 401 || respuesta.status === 403) {
+        if (respuesta.status === 401 || (respuesta.status === 403 && !/rol/.test(datos.error))) {
         logout();
         navegar("/login", {
             state: {

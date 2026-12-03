@@ -16,6 +16,11 @@ import CuentaResumen from './pages/CuentaResumen.jsx';
 import CuentaPerfil from './pages/CuentaPerfil.jsx';
 import CuentaFavoritos from "./pages/CuentaFavoritos.jsx";
 import CuentaSeguridad from "./pages/CuentaSeguridad.jsx";
+import Admin from "./pages/Admin.jsx";
+import AdminResumen from "./pages/AdminResumen.jsx";
+import AdminOrdenes from "./pages/AdminOrdenes.jsx";
+import RutaPrivada from "./components/RutaPrivada.jsx";
+import RutaAdmin from "./components/RutaAdmin.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 
@@ -35,6 +40,18 @@ function App() {
           <Route path="/login" element={<Login />}/>
           <Route path="/registro" element={<Registro />}/>
           <Route path="/carrito" element={<Carrito />}/>
+          <Route path="/pago/:referencia" element={
+              <RutaPrivada>
+                <PagoResultado />
+              </RutaPrivada>
+            }
+          />
+           <Route path="/cuenta" element={
+              <RutaPrivada>
+                <Cuenta />
+              </RutaPrivada>
+            }
+          ></Route>
           <Route path="/pago/:referencia" element={<PagoResultado />}/>
           <Route path="/cuenta" element={<Cuenta />}>
             <Route index element={<CuentaResumen />}/>
@@ -42,6 +59,17 @@ function App() {
             <Route path="pedidos" element={<MisPedidos />}/>
             <Route path="favoritos" element={<CuentaFavoritos />} />
             <Route path="seguridad" element={<CuentaSeguridad />} />
+          </Route>
+          <Route
+            path="/admin"
+            element={
+              <RutaAdmin>
+                <Admin />
+              </RutaAdmin>
+            }
+          >
+            <Route index element={<AdminResumen />} />
+            <Route path="ordenes" element={<AdminOrdenes />} />
           </Route>
           <Route path="/mis-pedidos" element={<Navigate to="/cuenta/pedidos" replace  />} />
           <Route path="*" element={<NotFound/>} />

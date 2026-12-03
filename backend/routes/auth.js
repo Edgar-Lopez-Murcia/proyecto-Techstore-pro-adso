@@ -7,6 +7,11 @@ const Usuario = require('../models/Usuario');
 const router = express.Router();
 const verificarToken = require('../middleware/auth');
 
+const dominiosPermitidos = [
+    'gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com',
+    'icoud.com', 'me.com', 'mac-com', "soy.sena.edu.co"
+]
+
 // 2. POST /api/auth/registro - Crear cuenta nueva
 router.post('/registro', async (req, res) => {
     try {
@@ -17,6 +22,11 @@ router.post('/registro', async (req, res) => {
         }
         if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
             return res.status(400).json({ error: 'El correo no es válido'});
+        }
+
+        const dominio = email.slice(email.lastIndexOf('@') + 1).toLowerCase();
+        if (!dominiosPermitidos.includes(dominio)) {
+            return res.status(400).json({ error: 'Usa un correo sw Gmail, Hotmail, Outlook, Yahoo, iCloud o soy.sena.edu.co'});
         }
         if (!password || password.length < 6) {
             return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres'});
