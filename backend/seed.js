@@ -11,4 +11,12 @@ async function sembrar() {
 
     await mongoose.connect(process.env.MONGODB_URI_LOCAL);
     await Producto.deleteMany({});
+    await Producto.insertMany(productos);
+    console.log('✅ Productos sembrados en la base local: ' + productos.length);
+    await mongoose.disconnect();
 }
+
+sembrar().catch((err) => {
+    console.error('❌ Error en el seed:', err.message);
+    process.exit(1);
+});
